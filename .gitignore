@@ -1,0 +1,18 @@
+# Local configuration and credentials
+*.local.yaml
+.env
+.env.*
+!.env.example
+mk.sh
+*.pem
+*.key
+*.dump
+*.dump.gz
+*.archive.gz
+backups/
+# Local output and OS metadata
+.DS_Store
+__MACOSX/
+*.log
+run_help.txt
+pots.txt
