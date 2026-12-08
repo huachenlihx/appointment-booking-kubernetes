@@ -60,7 +60,7 @@ Only the Traefik forward is required for normal customer and API access. For sub
 
 ## Validation
 
-The reference deployment was tested on December 7, 2026 using ARM64 macOS, Minikube 1.39.0 and Kubernetes 1.37.0.
+The reference deployment was tested on ARM64 macOS using Minikube 1.39.0 and Kubernetes 1.37.0.
 
 - Frontend scaling from one to three replicas and back; 30/30 HTTP requests succeeded, distributed 10/11/9 across the three Pods.
 - Automatic Pod replacement, Deployment rollback and restoration to revision 4.
