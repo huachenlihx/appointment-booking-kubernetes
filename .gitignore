@@ -15,4 +15,6 @@ backups/
 __MACOSX/
 *.log
 run_help.txt
-pots.txt
+ports.txt
+run_help.pdf
+manual.txt

@@ -6,7 +6,7 @@ if [[ ! -x "$MK" ]]; then
   printf 'Missing executable wrapper: %s\nFrom the repository root, run: cp -n mk.example.sh scripts/mk.sh && chmod +x scripts/mk.sh\n' "$MK" >&2
   exit 1
 fi
-NS=appointment-booking
+NS="${APP_NAMESPACE:-appointment-booking}"
 
 "$MK" status
 "$MK" kubectl -- get nodes
@@ -17,6 +17,11 @@ NS=appointment-booking
 "$MK" kubectl -- top pods -n "$NS" || printf 'Pod metrics not ready.\n' >&2
 
 printf '\nLocal listeners (if any):\n'
-for port in 3100 8100 8055 1055 15432; do
-  lsof -nP -iTCP:"$port" -sTCP:LISTEN || true
-done
+if command -v lsof >/dev/null 2>&1; then
+  for port in 3100 8100 8055 1055 15432; do
+    printf 'Port %s:\n' "$port"
+    lsof -nP -iTCP:"$port" -sTCP:LISTEN || true
+  done
+else
+  printf 'lsof not installed; skipping local listener check.\n' >&2
+fi

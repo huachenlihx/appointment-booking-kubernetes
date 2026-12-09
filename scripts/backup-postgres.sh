@@ -7,12 +7,14 @@ if [[ ! -x "$MK" ]]; then
   printf 'Missing executable wrapper: %s\nFrom the repository root, run: cp -n mk.example.sh scripts/mk.sh && chmod +x scripts/mk.sh\n' "$MK" >&2
   exit 1
 fi
-NS=appointment-booking
-BACKUP_DIR="$HOME/Downloads/appointment-booking-kubernetes/backups"
+NS="${APP_NAMESPACE:-appointment-booking}"
+BACKUP_DIR="${BACKUP_DIR:-$HOME/Downloads/appointment-booking-kubernetes/backups}"
 mkdir -p "$BACKUP_DIR"
 BACKUP_FILE="$BACKUP_DIR/appointment_booking_$(date +%Y%m%d_%H%M%S).dump"
 TMP_FILE=$(mktemp "$BACKUP_DIR/.appointment_booking.XXXXXX")
 trap 'rm -f "$TMP_FILE"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 "$MK" kubectl -- exec postgres-0 -n "$NS" -- \
   pg_dump -w -U appointment -d appointment_booking --format=custom > "$TMP_FILE"

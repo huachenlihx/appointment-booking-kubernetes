@@ -8,9 +8,12 @@ if [[ ! -x "$MK" ]]; then
 fi
 
 printf 'Stop active port-forwarding terminals with Ctrl+C before continuing.\n'
-read -r -p "Stop ${MINIKUBE_PROFILE:-local-k8s} now? [y/N] " answer
+if ! read -r -p "Stop ${MINIKUBE_PROFILE:-local-k8s} now? [y/N] " answer; then
+  printf '\nShutdown cancelled (no input).\n'
+  exit 0
+fi
 case "$answer" in
-  y|Y|yes|YES) ;;
+  [yY]|[yY][eE][sS]) ;;
   *) printf 'Shutdown cancelled.\n'; exit 0 ;;
 esac
 "$MK" stop
