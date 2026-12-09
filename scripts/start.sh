@@ -9,6 +9,8 @@ fi
 NS="${APP_NAMESPACE:-appointment-booking}"
 
 docker info >/dev/null
+# The local shared mk wrapper handles Traefik recovery after cluster startup.
+# On standard Minikube, Traefik must already be configured for this project.
 "$MK" start
 "$MK" status
 "$MK" kubectl -- wait --for=condition=Ready nodes --all --timeout=180s
